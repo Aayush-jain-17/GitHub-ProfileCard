@@ -53,13 +53,15 @@ function App() {
       setError("");
       localStorage.setItem("username", searchUsername);
 
-      const response = await fetch(`${API_URL}/api/search`, {
-        method: "post",
-        headers: {
+    const BASE_URL = API_URL.replace(/\/+$/, "");
+
+    const response = await fetch(`${BASE_URL}/api/search`, {
+      method: "POST",
+      headers: {
           "Content-Type": "application/json"
-        },
-        body: JSON.stringify({ username: searchUsername })
-      })
+      },
+      body: JSON.stringify({ username: searchUsername })
+  });
 
       if(!response.ok) {
         setError("User not found. Please check the username and try again.");
